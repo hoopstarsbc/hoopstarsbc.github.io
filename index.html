@@ -118,7 +118,14 @@ nav .btn{min-height:44px;padding:0 18px}
 .friend{margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:2px dashed #ff5a1f;border-radius:20px;padding:18px 22px;background:#ffffff0a}
 .friend .tag{font:400 30px/1 Graduate,serif;color:#ff5a1f;white-space:nowrap}
 .friend p{margin:0;color:#e8dccd;flex:1 1 320px}.friend b{color:#fff7ec}
-.campday{margin-top:28px}.campday h3{margin:0 0 12px;color:#fff7ec}
+.campday{margin-top:28px}.campday h3{margin:0;color:#fff7ec}
+.cdhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cdtabs{display:inline-flex;background:#ffffff12;border:1px solid #ffffff24;border-radius:999px;padding:4px;gap:4px}
+.cdtabs button{border:0;background:transparent;color:#e8dccd;border-radius:999px;padding:8px 16px;font:700 15px Barlow,sans-serif;cursor:pointer;text-align:left;line-height:1.15;transition:background .2s,color .2s}
+.cdtabs button small{display:block;font:600 12px Barlow,sans-serif;opacity:.8}
+.cdtabs button[aria-selected=true]{background:var(--ball);color:#1b0c04}
+.cd[hidden]{display:none!important}
+.cd.swap{animation:wordIn .4s cubic-bezier(.2,.8,.2,1)}
 .cd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .cd div{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:12px}
 .cd b{display:block;color:#ff8a4c;font:700 15px Barlow,sans-serif}.cd span{color:#e8dccd;font-size:15px}
@@ -167,6 +174,7 @@ nav .btn{min-height:44px;padding:0 18px}
 .steps button.on{color:var(--ink);border-color:var(--ball)}
 .steps button.done{color:var(--ink);border-color:var(--teal)}
 .steps button:disabled{cursor:default}
+@media(max-width:600px){.steps{overflow:visible;gap:4px}.steps button{flex:1 1 0;min-width:0;font-size:12.5px;padding:8px 2px 10px;white-space:nowrap;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.steps .sn{display:block}}
 .pane{display:none;animation:rise .35s ease}
 .pane.on{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -210,9 +218,10 @@ button.datebox{width:100%;color:var(--ink);font:16px Barlow,sans-serif;text-alig
 .check{display:flex;gap:10px;align-items:flex-start;font-size:16px}
 .check input{width:22px;height:22px;margin-top:2px;accent-color:var(--ball);flex:none}
 .navrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px}
-.summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;border-top:2px solid var(--ink)}
+.summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
 .summary div{padding:10px 0;border-bottom:1px solid var(--line)}
-.summary div:nth-child(even){text-align:right;font-weight:700}
+.summary div:nth-child(even){text-align:right;font-weight:700;padding-left:16px;overflow-wrap:anywhere}
+.summary div:nth-child(odd){white-space:nowrap;padding-right:8px}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 6px;font:34px Graduate,serif}
 .total small{font:600 16px Barlow,sans-serif;color:var(--muted)}
 .msg{background:var(--tealbg);color:var(--ink);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:16px}
@@ -222,7 +231,8 @@ button.datebox{width:100%;color:var(--ink);font:16px Barlow,sans-serif;text-alig
 .etr-logo{width:40px;height:40px;border-radius:12px;background:#fdb913;color:#1b140f;display:grid;place-items:center;font:800 22px/1 Barlow,sans-serif;flex:none}
 .etr-steps{margin:6px 0 0;padding-left:22px;display:grid;gap:10px;font-size:16px}
 .etr-copy{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
-.etr-copy code{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:600 15px/1.4 ui-monospace,monospace;word-break:break-all}
+.etr-copy code{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:600 15px/1.45 ui-monospace,monospace;word-break:normal;overflow-wrap:break-word}
+#etrMsg{display:block;font:600 15px/1.5 Barlow,system-ui,sans-serif;white-space:normal}
 .mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:700 13px Barlow,sans-serif;cursor:pointer}.mini:hover{border-color:var(--ball)}
 .chooser{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card);display:grid;gap:10px;animation:rise .2s ease}.chooser-row{display:flex;gap:10px;flex-wrap:wrap}.chooser small{color:var(--muted);font-size:14px}
 .dep{margin-top:12px;border:2px dashed var(--ball);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--ball) 5%,var(--card))}
@@ -268,8 +278,8 @@ footer .small{font-size:14px;color:#b6a795;margin-top:24px}
 @keyframes wordIn{to{opacity:1;transform:none}}
 .hero .fade{opacity:0;animation:wordIn .8s .45s cubic-bezier(.2,.8,.2,1) forwards;transform:translateY(16px)}
 .hero .fade2{animation-delay:.6s}.hero .fade3{animation-delay:.75s}
-.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:#e8dccd;font:600 15px Barlow,sans-serif}
-.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;color:#e8dccd;font:600 15px Barlow,sans-serif}
+.trust span{display:inline-flex;align-items:center;gap:7px;background:#16100bd9;border:1px solid #ffffff26;border-radius:999px;padding:7px 14px 7px 11px;color:#fff7ec;box-shadow:0 6px 18px #00000059;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .trust svg{flex:none}
 .btn.hot{position:relative;overflow:hidden}
 .btn.hot::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-20deg);transition:left .55s}
@@ -282,19 +292,19 @@ nav .links a.on{color:var(--ball)}
 .marquee span{font:400 clamp(26px,3.4vw,40px)/1 Graduate,serif;padding:18px 22px;white-space:nowrap;letter-spacing:.02em}
 .marquee span:nth-child(even){color:var(--ball)}
 @keyframes slide{to{transform:translateX(-50%)}}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;position:relative;counter-reset:st}
-.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px 22px;transition:transform .25s,box-shadow .25s,border-color .25s}
-.step:hover{transform:translateY(-6px);box-shadow:0 18px 36px #1b140f1a;border-color:var(--ball)}
-.step .n{width:52px;height:52px;border-radius:16px;background:var(--ball);color:#1b0c04;display:grid;place-items:center;font:400 26px Graduate,serif;margin-bottom:14px;box-shadow:0 4px 0 #b33a08}
-.step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted)}
-.step:not(:last-child)::after{content:"";position:absolute;top:50px;right:-18px;width:18px;height:3px;background:repeating-linear-gradient(90deg,var(--ball) 0 6px,transparent 6px 10px)}
+.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;position:relative}
+.hstep{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px 22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.hstep:hover{transform:translateY(-6px);box-shadow:0 18px 36px #1b140f1a;border-color:var(--ball)}
+.hstep .n{width:52px;height:52px;border-radius:16px;background:var(--ball);color:#1b0c04;display:grid;place-items:center;font:400 26px Graduate,serif;margin-bottom:14px;box-shadow:0 4px 0 #b33a08}
+.hstep h3{margin:0 0 6px}.hstep p{margin:0;color:var(--muted)}
+.hstep:not(:last-child)::after{content:"";position:absolute;top:50px;right:-18px;width:18px;height:3px;background:repeating-linear-gradient(90deg,var(--ball) 0 6px,transparent 6px 10px)}
 .stickybook{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--wall);color:#fff7ec;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 14px 34px #0000005c;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .stickybook.show{transform:none}
 .stickybook b{display:block;font:700 15px Barlow,sans-serif}.stickybook small{color:#d9cbb9;font-size:13px}
 .stickybook .btn{min-height:44px;padding:0 18px;flex:none}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-@media(max-width:800px){.eyebrow .nb{display:none}.eyebrow{font-size:14px}footer{padding-bottom:96px}.steps{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{display:none}.stickybook{display:flex}}
+@media(max-width:800px){.eyebrow .nb{display:none}.eyebrow{font-size:14px}footer{padding-bottom:96px}.hsteps{grid-template-columns:minmax(0,1fr)}.hstep:not(:last-child)::after{display:none}.stickybook{display:flex}}
 @media(prefers-reduced-motion:reduce){.hero h1 .w,.hero .fade{animation:none;opacity:1;transform:none}.marquee .row{animation:none}.js .rv{opacity:1;transform:none;transition:none}.eyebrow i{animation:none}.btn.hot::before{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": "Hoop Stars Basketball", "url": "https://hoopstarsbc.com/", "email": "hoopstarsbc@gmail.com", "telephone": "+1-672-833-9757", "description": "Basketball training and holiday camps for kids ages 6 to 13 in North Vancouver, West Vancouver and Burnaby.", "areaServed": ["North Vancouver", "West Vancouver", "Burnaby"], "address": {"@type": "PostalAddress", "addressLocality": "North Vancouver", "addressRegion": "BC", "addressCountry": "CA"}, "sameAs": ["https://www.instagram.com/hoopstarsbc/"]}</script>
@@ -423,14 +433,26 @@ nav .links a.on{color:var(--ball)}
       <a class="btn hot" href="#book" data-pick="camp">Book with a friend</a>
     </div>
     <div class="campday">
-      <h3>A camp morning</h3>
-      <div class="cd">
+      <div class="cdhead"><h3 id="cdTitle">A camp morning</h3>
+        <div class="cdtabs" role="tablist" aria-label="Camp day">
+          <button type="button" role="tab" aria-selected="true" data-cd="am">Morning <small>9–12 · half &amp; full day</small></button>
+          <button type="button" role="tab" aria-selected="false" data-cd="pm">Afternoon <small>12–3 · full day only</small></button>
+        </div></div>
+      <div class="cd" id="cdAm">
         <div><b>9:00</b><span>Check-in and free shooting</span></div>
         <div><b>9:10</b><span>Warm-up and today's skill</span></div>
         <div><b>10:05</b><span>Games: Knockout, Dribble Tag</span></div>
         <div><b>10:30</b><span>Snack break</span></div>
         <div><b>11:10</b><span>3v3 scrimmages</span></div>
         <div><b>11:55</b><span>Player of the Day</span></div>
+      </div>
+      <div class="cd" id="cdPm" hidden>
+        <div><b>12:00</b><span>Lunch break (bring a lunch)</span></div>
+        <div><b>12:30</b><span>Chill games: HORSE, trivia</span></div>
+        <div><b>1:00</b><span>Skill stations, rotate every 10 min</span></div>
+        <div><b>1:35</b><span>Fun games: dodgeball, capture the flag</span></div>
+        <div><b>2:30</b><span>Scrimmage + coaches vs kids</span></div>
+        <div><b>2:50</b><span>Team points + Hustle Award</span></div>
       </div>
       <p class="gift">Each day has a theme: dribbling, shooting, passing and defence, then a mini tournament and awards for every kid on the last day. Looking for a holiday gift that isn't another toy? A camp spot makes a great one.</p>
     </div>
@@ -484,10 +506,10 @@ nav .links a.on{color:var(--ball)}
   <div class="wrap">
     <h2>Booking takes 2 minutes</h2>
     <p class="lead">No accounts, no apps. Just three quick steps.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Pick a program</h3><p>A training session, private lessons or a holiday camp. Choose the day that works for you.</p></div>
-      <div class="step"><div class="n">2</div><h3>Book online</h3><p>Fill in your child's name, age and your contact info, then send us your booking.</p></div>
-      <div class="step"><div class="n">3</div><h3>Pay by e-Transfer</h3><p>Send an Interac e-Transfer to hoopstarsbc@gmail.com. We confirm your spot by email.</p></div>
+    <div class="hsteps">
+      <div class="hstep"><div class="n">1</div><h3>Pick a program</h3><p>A training session, private lessons or a holiday camp. Choose the day that works for you.</p></div>
+      <div class="hstep"><div class="n">2</div><h3>Book online</h3><p>Fill in your child's name, age and your contact info, then send us your booking.</p></div>
+      <div class="hstep"><div class="n">3</div><h3>Pay by e-Transfer</h3><p>Send an Interac e-Transfer to hoopstarsbc@gmail.com. We confirm your spot by email.</p></div>
     </div>
   </div>
 </section>
@@ -549,7 +571,7 @@ nav .links a.on{color:var(--ball)}
           <p>Spots are first come, first served. Sign-up closes <span id="depClose"></span>. Once the camp is confirmed we'll email you to pay the balance. If the camp doesn't run, your deposit is refunded. Booked without a deposit? You're on the waiting list.</p>
         </div>
         <div class="etr" id="etr">
-          <div class="etr-h"><span class="etr-logo" aria-hidden="true">e</span><div><b>Pay by Interac e-Transfer</b><small>No fees. Most Canadian banks.</small></div></div>
+          <div class="etr-h"><span class="etr-logo" aria-hidden="true">e</span><div><b>Pay by Interac <span style="white-space:nowrap">e-Transfer</span></b><small>No fees. Most Canadian banks.</small></div></div>
           <ol class="etr-steps">
             <li>Open your bank app and choose <b>Interac e-Transfer</b>.</li>
             <li>Send <b id="etrAmt">$0</b> to <span class="etr-copy"><code id="etrEmail">hoopstarsbc@gmail.com</code><button type="button" class="mini" data-copy="etrEmail">Copy</button></span></li>
@@ -630,8 +652,8 @@ nav .links a.on{color:var(--ball)}
     <ul>
       <li>Sessions, packs and privates are paid in full by Interac e-Transfer when you book. Your spot is held for 24 hours while we wait for payment.</li>
       <li>Camp spots are locked with a $30 deposit, first come, first served. The balance is due within 4 days after sign-up closes, once the camp is confirmed. If the balance isn't paid on time, the spot goes to the waiting list and the deposit is not refunded. If we cancel the camp, deposits are refunded in full. Deposits are not refunded if you cancel after sign-up closes.</li>
-      <li>Cancel at least 48 hours before a session, private or camp for a full refund. With less than 48 hours' notice, you get a credit for a future session instead.</li>
-      <li>Training sessions need at least 5 players to run. If a session or camp doesn't fill, we cancel at least 48 hours ahead and you choose a full refund or a free move to another date.</li>
+      <li>Cancel at least 48 hours before a session or private for a full refund. With less than 48 hours' notice, you get a credit for a future session instead. Camps follow the deposit rules below.</li>
+      <li>Training sessions need at least 5 players to run. If a session doesn't fill, we cancel at least 48 hours ahead and you choose a full refund or a free move to another date. Camps need at least 5 players by the sign-up deadline, or we cancel and refund everyone in full.</li>
       <li>If we cancel for any other reason (gym closure, weather, illness), you get a full refund or credit.</li>
       <li>8-session packs and 10-hour private packs are used within 4 months of purchase. Unused sessions are not refunded after that.</li>
     </ul>
@@ -665,7 +687,7 @@ nav .links a.on{color:var(--ball)}
     </div>
     <div>
       <p><b style="color:#fff">Explore</b></p>
-      <p><a href="#programs">Programs</a></p><p><a href="#camps">Camps</a></p><p><a href="#schedule">Schedule</a></p><p><a href="#about">About us</a></p>
+      <p><a href="#programs">Programs</a></p><p><a href="#camps">Camps</a></p><p><a href="#schedule">Schedule</a></p><p><a href="#about">About us</a></p><p><a href="#faq">FAQ</a></p><p><a href="#terms">Terms &amp; policies</a></p>
     </div>
   </div>
   <div class="wrap"><p class="small">© <span id="yr"></span> Hoop Stars Basketball.</p></div>
@@ -712,7 +734,7 @@ const FAQS=[
   ["My kid has never played. Is that okay?","Yes. Juniors sessions start from the very basics, and coaches split drills by level so beginners and experienced players both get the right challenge."],
   ["What should they bring?","Running shoes that won't mark the gym floor, comfy clothes and a full water bottle. Please bring a basketball if you have one (size 5 for ages 6–9, size 6 for ages 10–13) and write your child's name on it. We bring cones and other equipment."],
   ["What if a session doesn't fill?","Sessions need at least 5 players. If one doesn't fill, we let you know at least 48 hours ahead and you get a full refund or a free move to another session."],
-  ["Can I cancel?","Cancel at least 48 hours before a session or camp for a full refund. Later than that, we'll give you a credit for another session."],
+  ["Can I cancel?","Sessions and privates: cancel at least 48 hours ahead for a full refund, or get a credit if it's later than that. Camps: you can cancel for a full refund until sign-up closes. After that, the $30 deposit isn't refundable."],
   ["How do I pay?","By Interac e-Transfer to hoopstarsbc@gmail.com when you book. No fees, and the money goes straight to us. Sessions and packs are paid up front. Camps only need a $30 deposit to start."],
   ["How does the camp deposit work?","Pay a $30 deposit to lock your spot. Spots are first come, first served. After sign-up closes and the camp is confirmed, we email you to pay the rest within 4 days. If the camp doesn't run, your deposit is refunded in full. If you book without a deposit, you go on the waiting list."],
   ["Where are sessions held?","Sessions run at gyms in North Vancouver, West Vancouver and Burnaby. We may use different gyms through the year, so your confirmation always lists the exact gym and address."]
@@ -743,7 +765,13 @@ const spotsHTML=c=>{const left=c.cap-c.filled,need=Math.max(0,c.min-c.filled),dl
   return `<div class="spots"><div class="spotshead"><span><b>${c.filled}</b> of ${c.cap} spots filled</span><span class="mintag">Min ${c.min}</span></div><div class="spotbar" role="img" aria-label="${c.filled} of ${c.cap} spots filled, ${c.min} needed to run">${cells}</div><div class="spotstatus">${status}</div><div class="spotdl">${dline}</div></div>`;};
 
 $("#sched").innerHTML=SLOTS.map(s=>`<div class="slot"><div class="when">${s.dayName.slice(0,3)}<small>${esc(s.time)}</small></div><div class="what"><b><span class="pill ${s.group}">${GN[s.group]}</span></b><span>${esc(s.place)}</span></div><a class="btn ghost" href="#book" data-slot="${s.id}">Book</a></div>`).join("");
-const renderCamps=()=>{$("#campgrid").innerHTML=CAMPS.map(c=>`<article class="camp"><div class="d">${esc(c.dates)}</div><h3>${esc(c.name)}</h3><div class="p"><div>${money(c.half)}<small>Half day, 9–12</small></div><div>${money(c.full)}<small>Full day, 9–3</small></div></div><p style="color:#d9cbb9;margin:0 0 12px">${c.days} · Ages 6–13, grouped by age</p>${spotsHTML(c)}<p class="depline">Lock your spot with just a $${CONFIG.campDeposit} deposit</p><a class="btn hot" href="#book" data-camp="${c.id}" style="margin-top:12px">Book this camp</a></article>`).join("");
+document.querySelectorAll("[data-cd]").forEach(b=>b.addEventListener("click",()=>{const pm=b.dataset.cd==="pm";
+  document.querySelectorAll("[data-cd]").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $("#cdAm").hidden=pm;$("#cdPm").hidden=!pm;$("#cdTitle").textContent=pm?"A camp afternoon":"A camp morning";
+  const el=pm?$("#cdPm"):$("#cdAm");el.classList.remove("swap");void el.offsetWidth;el.classList.add("swap");}));
+const campClosed=c=>new Date()>new Date(c.deadline+"T23:59");
+const campFull=c=>c.filled>=c.cap;
+const renderCamps=()=>{$("#campgrid").innerHTML=CAMPS.map(c=>`<article class="camp"><div class="d">${esc(c.dates)}</div><h3>${esc(c.name)}</h3><div class="p"><div>${money(c.half)}<small>Half day, 9–12</small></div><div>${money(c.full)}<small>Full day, 9–3</small></div></div><p style="color:#d9cbb9;margin:0 0 12px">${c.days} · Ages 6–13, grouped by age</p>${spotsHTML(c)}${campFull(c)?`<p class="depline">This camp is full. Text us at ${CONFIG.phone} to join the waiting list.</p>`:campClosed(c)?`<p class="depline">Sign-up has closed. Text us at ${CONFIG.phone} to ask about late spots.</p>`:`<p class="depline">Lock your spot with just a $${CONFIG.campDeposit} deposit</p><a class="btn hot" href="#book" data-camp="${c.id}" style="margin-top:12px">Book this camp</a>`}</article>`).join("");
 {const w=CAMPS[0],d=Math.ceil((new Date(w.deadline+"T23:59")-new Date())/864e5),left=w.cap-w.filled;
   const pt=$("#promoTxt"),pr=$("#promo");if(d<0){pr.hidden=true;}else pt.textContent=`${left} spots left · sign-up closes in ${d} day${d===1?"":"s"}`;}};
 renderCamps();
@@ -806,7 +834,8 @@ const renderWhen=()=>{const p=prog(),g=grp(+st.age),box=$("#whenBox");if(!p){box
     ["ptime","ploc"].forEach(k=>{const el=$("#"+k);if(st[k])el.value=st[k];else st[k]=el.value;el.addEventListener("change",()=>{st[k]=el.value;save();});});
 
   }else{$("#whenTitle").textContent="Pick a camp";$("#whenSub").textContent=`${st.kid||"Your player"} will be in the ${GN[g]} group.`;
-    box.innerHTML=`<div class="opts">${CAMPS.map(c=>`<div class="opt"><input type="radio" name="camp" id="c-${c.id}" value="${c.id}"><label for="c-${c.id}"><b>${esc(c.name)}</b><span>${esc(c.dates)}</span><strong>${money(c.half)} / ${money(c.full)}</strong></label></div>`).join("")}</div><div class="seg" role="group" aria-label="Camp length" style="margin-top:18px"><button type="button" data-len="half">Half day 9–12</button><button type="button" data-len="full">Full day 9–3</button></div>`;
+    if(st.camp){const sc=CAMPS.find(x=>x.id===st.camp);if(sc&&(campClosed(sc)||campFull(sc)))st.camp="";}
+    box.innerHTML=`<div class="opts">${CAMPS.map(c=>{const off=campClosed(c)||campFull(c);return `<div class="opt"><input type="radio" name="camp" id="c-${c.id}" value="${c.id}" ${off?"disabled":""}><label for="c-${c.id}"><b>${esc(c.name)}</b><span>${esc(c.dates)}</span><strong>${off?(campFull(c)?"Full":"Sign-up closed"):`${money(c.half)} / ${money(c.full)}`}</strong></label></div>`}).join("")}</div><div class="seg" role="group" aria-label="Camp length" style="margin-top:18px"><button type="button" data-len="half">Half day 9–12</button><button type="button" data-len="full">Full day 9–3</button></div>`;
     box.querySelectorAll("input[name=camp]").forEach(r=>{r.checked=r.value===st.camp;r.addEventListener("change",()=>{st.camp=r.value;save();});});
     const lens=box.querySelectorAll("[data-len]");const setLen=()=>lens.forEach(b=>b.setAttribute("aria-pressed",b.dataset.len===st.campLen));
     lens.forEach(b=>b.addEventListener("click",()=>{st.campLen=b.dataset.len;setLen();save();}));setLen();
@@ -845,7 +874,7 @@ const valid=s=>{
   return true;};
 
 const go=n=>{step=n;document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",+p.dataset.step===n));
-  $("#steps").innerHTML=STEPS.map((t,i)=>`<button type="button" role="tab" aria-selected="${i===n}" class="${i===n?"on":i<n?"done":""}" data-go="${i}" ${i>n?"disabled":""}>${i+1}. ${t}</button>`).join("");
+  $("#steps").innerHTML=STEPS.map((t,i)=>`<button type="button" role="tab" aria-selected="${i===n}" class="${i===n?"on":i<n?"done":""}" data-go="${i}" ${i>n?"disabled":""}><span class="sn">${i+1}.</span> ${t}</button>`).join("");
   $("#back").style.visibility=n===0?"hidden":"visible";$("#next").style.display=n===4?"none":"inline-flex";
   if(n===2)renderWhen();if(n===4)renderReview();};
 $("#steps").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled)go(+b.dataset.go);});
@@ -894,11 +923,13 @@ go(0);
   const nav=document.querySelector("nav"),sb=$("#stickybook"),hero=document.querySelector(".hero"),book=$("#book");
   const onScroll=()=>{const y=scrollY;nav&&nav.classList.toggle("scrolled",y>10);
     if(sb){const hb=hero.getBoundingClientRect().bottom<0,br=book.getBoundingClientRect(),inBook=br.top<innerHeight&&br.bottom>0;sb.classList.toggle("show",hb&&!inBook);}};
-  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+  if(sb&&"IntersectionObserver" in window){let bookVis=false;new IntersectionObserver(es=>{bookVis=es[0].isIntersecting;if(bookVis)sb.classList.remove("show");else onScroll();}).observe(book);
+    const _o=onScroll;removeEventListener("scroll",onScroll);addEventListener("scroll",()=>{if(bookVis){sb.classList.remove("show");nav&&nav.classList.toggle("scrolled",scrollY>10);}else _o();},{passive:true});}
   try{const w=CAMPS[0],left=w.cap-w.filled;$("#sbTxt").textContent=`Dec 21–24 · ${left} spots left`;}catch(e){}
   if(!("IntersectionObserver" in window)||reduce)return;
   root.classList.add("js");
-  const groups=[".band h2",".band .lead",".prog",".camp",".friend",".campday",".step",".val",".slot","#faqs details",".track",".about-img",".where"];
+  const groups=[".band h2",".band .lead",".prog",".camp",".friend",".campday",".hstep",".val",".slot","#faqs details",".track",".about-img",".where"];
   document.querySelectorAll(groups.join(",")).forEach(el=>{if(el.closest(".hero")||el.closest("#book .pane"))return;el.classList.add("rv");
     const sib=[...el.parentElement.children].filter(c=>c.classList.contains("rv"));el.style.setProperty("--d",Math.min(sib.indexOf(el),6)*0.08+"s");});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
